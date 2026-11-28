@@ -1,0 +1,224 @@
+:root {
+    --color-fondo: #121212;
+    --color-superficie: #1a1a1a;
+    --color-texto: #ffffff;
+    --color-texto-suave: #b3b3b3;
+    --color-primario: #e50914;
+    --color-verde: #2ecc71;
+    --color-azul: #3498db;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+#tema-claro {
+    background-color: #f8f9fa;
+    color: #1a1a1a;
+    
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--color-superficie);
+    border-bottom: 2px solid var(--color-primario);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    color: var(--color-texto);
+}
+
+.logo strong {
+    color: var(--color-primario);
+}
+
+.menu ul {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: var(--color-texto-suave);
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.menu a:hover,
+.menu a.activo {
+    color: var(--color-primario);
+}
+
+.hero {
+    padding: 60px 5%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-texto {
+    max-width: 700px;
+}
+
+.hero-texto h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero-texto p {
+    color: var(--color-texto-suave);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.boton-verde{
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #fff;
+    transition: opacity 0.3s;
+}
+
+.boton-verde {
+    background-color: var(--color-verde);
+}
+
+.boton-verde:hover, .boton-azul:hover {
+    opacity: 0.85;
+}
+
+#boton-tema {
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #fff;
+    background-color: var(--color-verde);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+#boton-tema:hover {
+    opacity: 0.85;
+}
+
+.hero-img img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid #333;
+    max-height: 350px;
+}
+
+.hero-img {
+    /* Tus estilos actuales de la tarjeta */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-img:hover {
+    transform: translateY(-5px); /* Hace que la tarjeta se mueva 5 píxeles hacia arriba */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Opcional: intensifica la sombra para dar efecto de elevación */
+}
+
+.beneficios {
+    padding: 60px 5%;
+    background-color: var(--color-superficie);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.beneficios h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.caja {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.caja       :hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); 
+}
+
+.caja {
+    background-color: var(--color-fondo);
+    border: 1px solid #333;
+    padding: 25px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+}
+
+.caja h3 {
+    color: var(--color-primario);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.caja p {
+    color: var(--color-texto-suave);
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-texto h1 {
+        font-size: 28px;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+}
