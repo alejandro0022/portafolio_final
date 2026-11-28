@@ -1,38 +1,25 @@
-/* GUIA RAPIDA PARA LEER ESTE ARCHIVO
-   - margin y padding con varios valores:
-       1 valor  (margin: 10px)          = los 4 lados iguales
-       2 valores (margin: 12px 0)       = el primero es arriba y abajo, el segundo izquierda y derecha
-       4 valores (margin: 0 30px 30px 0) = arriba, derecha, abajo, izquierda (en el sentido del reloj)
-   - Selector con punto (.tarjeta): elige los elementos que tengan esa clase.
-   - Selector con espacio (.navbar ul a): elige los "a" que esten dentro de un "ul" que este dentro de .navbar.
-   - Selector con coma (h1, h2, p): le da la misma regla a varios selectores a la vez.
-*/
 
 /* el cuerpo, todo*/
 
 body {
-    /* margin: 0 quita el espacio que el navegador pone por defecto alrededor de la pagina, asi el contenido llega hasta los bordes de la pantalla. */
+    /* margin 0:  quita el espacio */
     margin: 0;
     background-color: #DCEBF7;
     color: #0F2A4A;
-    /* font-family: lista de fuentes en orden de prioridad. Si el computador no tiene la primera, usa la siguiente. Al final, sans-serif es cualquier fuente sin adornos (sin "patitas"). Las que tienen espacios van entre comillas. */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 a {
-    /* text-decoration: none quita el subrayado que los enlaces traen por defecto. */
     text-decoration: none;
 }
 
 ul {
-    /* list-style: none quita las viñetas (los puntos) de las listas. */
+    /* list-style: quita los puntos*/
     list-style: none;
-    /* margin y padding en 0 quitan el espacio que el navegador le pone a las listas por defecto. */
     margin: 0;
     padding: 0;
 }
 
-/* Selector con comas: esta misma regla se aplica a h1, h2, h3 y p. margin: 0 quita el espacio automatico que el navegador deja arriba y abajo de titulos y parrafos. */
 h1, h2, h3, p {
     margin: 0;
 }
@@ -40,15 +27,14 @@ h1, h2, h3, p {
 /* cabecera*/
 
 .header {
-    /* display: flex convierte al header en un contenedor flexible: sus hijos directos (navbar y btn) se acomodan en una fila, uno al lado del otro. */
+    /* display: se acomodan en una fila, uno al lado del otro. */
     display: flex;
-    /* align-items: alinea los hijos en el eje vertical (en una fila). center = quedan centrados en altura, aunque tengan tamaños distintos. */
+    /* align-items: quedan centrados en altura, aunque tengan tamaños distintos. */
     align-items: center;
-    /* justify-content: alinea los hijos en el eje horizontal (en una fila). space-between = el primero queda pegado a la izquierda, el ultimo a la derecha y el espacio sobrante se reparte entre ellos. */
+    /* justify-content: el primero queda pegado a la izquierda, el ultimo a la derecha y el espacio sobrante se reparte entre ellos. */
     justify-content: space-between;
-    /* gap: espacio entre los hijos de un flex o grid (aqui entre la navbar y el boton). Solo separa los elementos entre si, no agrega espacio en los bordes de afuera. Evita tener que ponerle margin a cada hijo. */
+    /* gap: espacio entre elemntos. */
     gap: 20px;
-    /* border-bottom: 1px solid color. Son tres valores en este orden: grosor, estilo de linea (solid = continua) y color. Aqui dibuja una linea solo abajo del header. */
     border-bottom: 1px solid #B9D6EE;
     background-color: #FFFFFF;
     padding: 16px 24px;
@@ -57,7 +43,7 @@ h1, h2, h3, p {
 .navbar {
     display: flex;
     align-items: center;
-    /* flex: 1 hace que la navbar crezca y ocupe todo el espacio libre del header. Asi empuja el boton de tema hacia la derecha. */
+    /* flex: hace que la navbar crezca y ocupe todo el espacio. */
     flex: 1;
 }
 
@@ -65,11 +51,8 @@ h1, h2, h3, p {
     color: #0F2A4A;
     font-size: 22px;
     font-weight: bold;
-    /* white-space: nowrap evita que el texto se parta en dos lineas aunque falte espacio. */
-    white-space: nowrap;
 }
 
-/* Selector con espacio: solo afecta al span que esta DENTRO de .logo (las letras AJ), no a otros span de la pagina. */
 .logo span {
     color: #D62839;
 }
@@ -77,10 +60,9 @@ h1, h2, h3, p {
 .navbar ul {
     display: flex;
     align-items: center;
-    /* Aqui justify-content: center centra los enlaces del menu dentro de la lista. */
+    /* Aqui justify-content centra los enlaces del menu dentro de la lista. */
     justify-content: center;
     gap: 28px;
-    /* margin: 0 auto: 0 arriba y abajo, y auto a los lados. El navegador reparte el espacio sobrante en partes iguales a izquierda y derecha, y el bloque queda centrado. */
     margin: 0 auto;
 }
 
@@ -90,7 +72,7 @@ h1, h2, h3, p {
 
 }
 
-/* :hover es una pseudoclase: el estilo solo se aplica mientras el mouse esta encima del elemento. Al quitar el mouse vuelve al color normal. */
+/* :hover solo se aplica mientras el mouse esta encima del elemento. Al quitar el mouse vuelve al color normal. */
 .navbar ul a:hover {
     color: #D62839;
 }
@@ -98,7 +80,6 @@ h1, h2, h3, p {
 .btn {
     display: flex;
     align-items: center;
-    gap: 12px;
 }
 .tema {
     background-color: #FF8A3D;
@@ -106,13 +87,10 @@ h1, h2, h3, p {
     font-size: 14px;
     font-weight: bold;
     padding: 10px 20px;
-    /* border: none quita el borde gris que los botones traen por defecto. */
+    /* border quita el borde gris que los botones traen por defecto. */
     border: none;
-    /* border-radius redondea las esquinas. Mientras mas grande el valor, mas redondas. */
     border-radius: 8px;
-    /* cursor: pointer cambia el puntero del mouse a la manito, para indicar que se puede hacer clic. */
     cursor: pointer;
-    /* margin-top: 0 anula el margin-top: 20px que la regla general "button" (mas abajo) le pone a todos los botones. Como .tema es una clase, tiene mas fuerza que "button" y gana. Sirve para que este boton quede alineado con el resto del header. */
     margin-top: 0;
 
 }
@@ -120,21 +98,11 @@ h1, h2, h3, p {
 /*secciones*/
 
 .seccion {
-    /* max-width: ancho MAXIMO. En pantallas grandes no pasa de 1100px, pero en pantallas pequeñas se adapta y se hace mas angosto. Con width fijo no se adaptaria y se saldria de la pantalla. */
+    /* max-width: ancho maximo en las pantallas grandes no pasa de 1100px, pero en pantallas pequeñas se adapta y se hace mas angosto y con el width fijo no se adaptaria y se saldria de la pantalla. */
     max-width: 1100px;
     margin: 0 auto;
     padding: 20px 14px;
     text-align: center;
-}
-
-.titulo-seccion {
-    font-size: 26px;
-    margin-bottom: 24px;
-}
-
-.titulo-paginap {
-    font-size: 50px;
-    margin-bottom: 12px;
 }
 
 .titulos{
@@ -148,16 +116,14 @@ h1, h2, h3, p {
     margin-bottom: 12px;
 }
 
-/*hero lo principal*/
+/*hero esto es lo principal*/
 
 .hero {
-    /* display: grid crea una cuadricula con filas y columnas. A diferencia de flex (una sola direccion), grid acomoda en dos direcciones. */
+    /* display: grid crea una cuadricula con filas y columnas.*/
     display: grid;
-    /* grid-template-columns define cuantas columnas hay y cuanto mide cada una. Aqui son 2: texto y foto. fr = fraccion del espacio disponible. La primera columna mide 1.3 partes y la segunda 1 parte, o sea la del texto es un poco mas ancha. */
+    /* grid-template-columns define cuantas columnas hay Aqui son 2 texto y foto. */
     grid-template-columns: 1.3fr 1fr;
-    /* En grid, align-items alinea el contenido de cada celda en vertical. center = el texto y la foto quedan centrados en altura. */
-    align-items: center;
-    /* En grid, gap es el espacio entre columnas y entre filas. Aqui separa el texto de la foto. */
+    /*gap es el espacio entre columnas y entre filas.*/
     gap: 40px;
     max-width: 1100px;
     margin: 0 auto;
@@ -168,14 +134,8 @@ h1, h2, h3, p {
     font-size: 52px;
 }
 
-.nombre {
-    /* El span es un elemento "en linea" (se queda en la misma linea del texto). display: block lo convierte en bloque: ocupa toda una linea y por eso tu nombre baja a un renglon propio debajo de "Hola soy". */
-    display: block;
-    color: #0B63E5;
-}
-
 .rol {
-    /* margin con 2 valores: 12px arriba y abajo, 0 a los lados. */
+    /* margin con 2 valores 12px arriba y abajo, 0 a los lados. */
     margin: 12px 0;
     font-size: 22px;
     font-weight: bold;
@@ -190,12 +150,11 @@ h1, h2, h3, p {
 
 .botones {
     display: flex;
-    /* flex-wrap: wrap permite que los botones pasen a la linea de abajo cuando no caben en una sola fila (por ejemplo en celular). Sin esto se quedarian apretados o se saldrian de la pantalla. */
+    /* flex-wrap permite que los botones pasen a la linea de abajo cuando no caben en una sola fila como en el celular.*/
     flex-wrap: wrap;
     gap: 16px;
 }
 
-/* Selector con coma: los dos botones comparten el mismo tamaño y forma. Despues cada uno tiene su propia regla de color. */
 .boton1,
 .boton2 {
     padding: 14px 28px;
@@ -227,19 +186,16 @@ h1, h2, h3, p {
 
 
 .foto img {
-    /* La imagen es un elemento "en linea" por defecto. display: block hace que ocupe su propia linea y permite centrarla con margin auto. */
     display: block;
     width: 300px;
     height: 300px;
     margin: 0 auto;
-    /* object-fit: cover hace que la imagen llene todo el espacio de 300x300 SIN deformarse, recortando lo que sobre. */
+    /* object-fit: cover hace que la imagen llene todo el espacio sin deformarce */
     object-fit: cover;
     border: 4px solid #FF8A3D;
-    /* border-radius: 50% redondea cada esquina hasta la mitad del lado. Como la foto es cuadrada (300x300), queda un circulo perfecto. */
     border-radius: 50%;
-    /* box-shadow pone una sombra detras del elemento. Valores en orden: horizontal, vertical, difuminado y color. Aqui: 0 = no se mueve a los lados, 10px = baja 10px, 20px = difuminada, y color naranja. */
     box-shadow: 0 10px 20px #FF8A3D;
-    /* object-position decide que parte de la imagen se ve cuando object-fit la recorta. 50% = centrada en horizontal, 35% = un poco hacia arriba en vertical, para que se vea la cara y no el pecho. */
+    /* object-position es para mover la imagen y ponerla centrada. 50% centrada en horizontal, 35% hacia arriba en vertical.*/
     object-position: 50% 35%;
 }
 
@@ -247,12 +203,10 @@ h1, h2, h3, p {
 
 .tarjetas {
     display: grid;
-    /* repeat(3, 1fr) es lo mismo que escribir 1fr 1fr 1fr: tres columnas del mismo ancho. Si hay mas de 3 tarjetas, las siguientes pasan solas a una fila nueva. */
+    /* esta es para que se repita 3 veces 1fr, tres columnas del mismo ancho.*/
     grid-template-columns: repeat(3, 1fr);
-    /* gap: separa las tarjetas entre si, tanto entre filas como entre columnas. */
     gap: 24px;
     padding: 25px;
-    /* Sombra del contenedor completo: 7px a la derecha, 7px hacia abajo, 12px de difuminado y color naranja. */
     box-shadow: 7px 7px 12px #FF8A3D;
 }
 
@@ -274,14 +228,14 @@ h1, h2, h3, p {
     display: block;
     width: 250px;
     height: 150px;
-    /* object-fit: cover: todas las capturas se ajustan al mismo tamaño (250x150) sin estirarse, recortando lo que sobre. */
+    /* esta es para que las capturas midan lo mismo y queden bien */
     object-fit: cover;
     border-radius: 10px;
-    /* Con display block, margin: 0 auto centra la imagen dentro de la tarjeta. */
+    /*  esta centra la imagen dentro de la tarjeta. */
     margin: 0 auto;
 }
 
-/* En proyectos.html cada tarjeta (article) tiene la clase "tarjetas", la misma del contenedor. Este selector con espacio elige las "tarjetas" que estan DENTRO de otra "tarjetas", o sea cada article, y les da el mismo estilo de tarjeta que .tarjeta (apiladas en columna, con borde y fondo blanco). */
+/* En proyectos.html cada tarjeta tiene la clase "tarjetas", la misma del contenedor. Este selector con espacio elige las "tarjetas" que estan DENTRO de otra "tarjetas", o sea cada article, y les da el mismo estilo de tarjeta que .tarjeta (apiladas en columna, con borde y fondo blanco). */
 .tarjetas .tarjetas {
     display: flex;
     flex-direction: column;
@@ -295,9 +249,7 @@ h1, h2, h3, p {
 .tarjeta-texto {
     display: flex;
     flex-direction: column;
-    /* gap en un flex en columna: separa verticalmente el titulo, la descripcion, las etiquetas y el enlace. */
     gap: 10px;
-    /* flex: 1: esta caja crece para ocupar todo el espacio que sobre dentro de la tarjeta. Ayuda a que todas las tarjetas de una fila tengan el mismo alto. */
     flex: 1;
     padding: 14px 6px 6px;
 }
@@ -309,7 +261,6 @@ h1, h2, h3, p {
 .tarjeta-texto p {
     font-size: 14px;
     color: #4B5B6C;
-    /* flex: 1 en el parrafo: crece y ocupa el espacio libre, y empuja las etiquetas y el enlace "Ver proyecto" hacia abajo. Asi quedan a la misma altura en todas las tarjetas aunque las descripciones tengan distinta longitud. */
     flex: 1;
 }
 
@@ -325,13 +276,12 @@ h1, h2, h3, p {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    /* justify-content: center centra las etiquetas HTML y CSS en horizontal dentro de la tarjeta. */
     justify-content: center;
     
 }
 
 .mini-tarjetas span {
-    /* inline-flex: el span se comporta como un elemento en linea (queda al lado de los demas, sin ocupar toda la linea) pero por dentro funciona como flex, lo que permite alinear su texto con align-items. */
+    /* inline-flex se comporta como un elemento en linea quedando al lado de los demas. */
     display: inline-flex;
     align-items: center;
     padding: 6px 12px;
@@ -340,15 +290,13 @@ h1, h2, h3, p {
     background-color: #EEF5FB;
     font-size: 12px;
     font-weight: bold;
-    /* letter-spacing: separacion entre las letras. */
+    /* letter-spacing es la separacion entre las letras. */
     letter-spacing: 0.4px;
 }
 
 
-
-
 /* Variantes por tecnología */
-/* Estas clases (.html y .css) solo cambian el color del texto de la etiqueta segun la tecnologia. El :hover cambia ademas el borde y el fondo cuando el mouse esta encima. */
+/*aca se camvia el color de las mini tarjetas*/
 .html {
     color: #E8590C;
 }
@@ -372,18 +320,15 @@ h1, h2, h3, p {
 .titulo-pagina{
     text-align: center;
     font-size: 20px;
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     color: #0F2A4A;
     padding: 35px;
     margin: 20px;
-    /* Ojo: gap: 6 no tiene unidad (deberia ser 6px) y ademas gap solo funciona en elementos flex o grid, que este no es. Por eso el navegador lo ignora y no hace nada. */
-    gap: 6;
 }
 
 .contenedor {
-    /* margin con 3 valores: 0 arriba, 30px a los lados, 30px abajo. Despues, margin-left y margin-right en auto lo sobreescriben para centrarlo. */
+    /* 0 arriba, 30px a los lados, 30px abajo.*/
     margin: 0 30px 30px;
-    /* overflow: hidden esconde lo que se salga de la caja. Aqui tiene otra funcion importante: como el formulario y la informacion usan float, la caja de afuera quedaria sin alto; con overflow hidden la caja "abraza" a los elementos que flotan y toma su altura. */
+    /* overflow esconde lo que se salga de la caja. */
     overflow: hidden;
     max-width: 1200px;
     margin-left: auto;
@@ -391,20 +336,20 @@ h1, h2, h3, p {
 }
 
 .formulario {
-    /* float: left saca la caja del flujo normal y la manda al lado izquierdo; lo que sigue se acomoda a su derecha. Asi el formulario y la informacion quedan lado a lado. */
+    /* float saca la caja del flujo normal y la manda al lado izquierdo.*/
     float: left;
-    /* width en porcentaje: 48% del ancho de la caja que la contiene. Dos cajas de 48% caben una al lado de la otra, con un 4% de espacio en medio. */
+    /* width porcentaje del ancho de la caja que la contiene.*/
     width: 48%;
     padding: 25px;
     background-color: #FFFFFF;
     border: 1px solid #C5DCEF;
     border-radius: 10px;
-    /* box-sizing: border-box: el ancho (48%) INCLUYE el padding y el borde. Sin esto, el ancho real seria 48% + padding + borde, y las dos cajas ya no cabrian en la misma fila. */
+    /* box-sizing INCLUYE el padding y el borde.*/
     box-sizing: border-box;
 }
 
 .info-contacto {
-    /* float: right manda la caja al lado derecho. */
+    /* float caja al lado derecho. */
     float: right;
     width: 48%;
     padding: 45px;
@@ -416,7 +361,6 @@ h1, h2, h3, p {
 
 .formulario h2, .info-contacto h2 {
     color: #0B63E5;
-    margin-top: 0;
     padding: 20px;
     margin-bottom: 20px;
     font-size: 22px;
@@ -428,7 +372,6 @@ h1, h2, h3, p {
 }
 
 label {
-    /* El label es un elemento en linea. display: block hace que ocupe toda la linea, y asi queda encima del campo y no al lado. */
     display: block;
     margin-top: 15px;
     margin-bottom: 5px;
@@ -436,21 +379,18 @@ label {
 }
 
 input, textarea {
-    /* width: 100% hace que el campo ocupe todo el ancho de su caja. */
+    /* width  hace que el campo ocupe todo el ancho de su caja. */
     width: 100%;
     padding: 10px;
     border-radius: 6px;
     border: 1px solid #B9D6EE;
     background-color: #F3F9FE;
     color: #0F2A4A;
-    /* Los campos de formulario NO heredan la fuente de la pagina, por eso hay que ponerla aqui. */
     font-family: Arial, sans-serif;
     font-size: 14px;
-    /* box-sizing: border-box: el 100% incluye el padding y el borde. Sin esto el campo se saldria de su caja por el padding de 10px. */
     box-sizing: border-box;
 }
 
-/* Regla general para TODOS los botones de la pagina (el de tema la sobreescribe con la clase .tema). */
 button {
     margin-top: 20px;
     padding: 12px 30px;
@@ -459,21 +399,18 @@ button {
     color: #FFFFFF;
     font-weight: bold;
     cursor: pointer;
-    /* transition: hace que un cambio (aqui de opacity) no sea instantaneo, sino gradual durante 0.3 segundos. */
+    /* transition hace que un cambio no sea instantaneo. */
     transition: opacity 0.3s;
     border-radius: 30px;
 }
 
 button:hover {
-    /* opacity: transparencia. 1 = normal, 0 = invisible. Con 0.5 el boton se ve medio transparente al pasar el mouse. */
     opacity: 0.5;
 }
 
 .boton {
-    /* text-align: center tambien centra elementos en linea como los botones, no solo texto. */
     text-align: center;
     margin-bottom: 40px;
-    border-radius: 30px;
     padding: 12px 30px;
 }
 
@@ -484,7 +421,7 @@ button:hover {
     margin-top: 20px;
     border: 1px solid #C5DCEF;
     border-radius: 6px;
-    /* overflow: hidden recorta el mapa (iframe) para que no se salga de los bordes redondeados de esta caja. */
+    /* overflow: hidden recorta el mapa para que no se salga de la caja. */
     overflow: hidden;
     width: 100%;
 }
@@ -521,7 +458,6 @@ button:hover {
 }
 
 .pie ul {
-    /* Aqui se usa flex en columna solo para poder usar gap y separar los enlaces de la lista uno debajo del otro. */
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -540,13 +476,10 @@ button:hover {
     margin-top: 28px;
     font-size: 12px;
     color: #4B5B6C;
-    text-align: center;
+
 }
 
-/* TEMA OSCURO
-   body.oscuro (sin espacio) significa: el body que ADEMAS tiene la clase "oscuro". Esa clase la agrega o la quita JavaScript cuando haces clic en "Cambiar tema" (con classList.toggle("oscuro")).
-   Cada regla de abajo, como "body.oscuro .header", se lee: el .header que esta dentro de un body con clase oscuro. Como son mas especificas que las reglas normales, tienen mas fuerza y las sobreescriben solo cuando el tema oscuro esta activo. Al quitar la clase, la pagina vuelve al tema claro.
-   border-color cambia solo el color del borde, sin tocar su grosor ni su estilo. */
+/* este es el tema oscuro. */
 body.oscuro {
     background-color: #0B1220;
     color: #EAF1FB;
@@ -572,12 +505,11 @@ body.oscuro .tarjeta:hover {
     border-color: #5AA2FF;
 }
 
-/* Sombra del contenedor de tarjetas: el color termina en 66, que son dos digitos extra para la transparencia (el color queda semitransparente y se ve mas suave sobre fondo oscuro). */
 body.oscuro .tarjetas {
     box-shadow: 7px 7px 12px #FF9F4366;
 }
 
-/* Textos principales: casi blancos para que se lean sobre el fondo oscuro. */
+/* Textos principales blancos para que se lean sobre el fondo oscuro. */
 body.oscuro .logo,
 body.oscuro .navbar ul a,
 body.oscuro .titulo-pagina,
@@ -585,7 +517,7 @@ body.oscuro label {
     color: #EAF1FB;
 }
 
-/* Textos secundarios (descripciones): gris azulado, menos brillante que los principales. */
+/* Textos secundarios gris azulado, menos brillante que los principales. */
 body.oscuro .texto,
 body.oscuro .descripcion,
 body.oscuro .tarjeta-texto p,
@@ -607,7 +539,7 @@ body.oscuro .rol {
     color: #FFA94D;
 }
 
-/* Detalles en coral: logo, enlaces "Ver proyecto" y color al pasar el mouse por el menu y el footer. */
+/* logo, enlaces "Ver proyecto" y color al pasar el mouse por el menu y el footer esto se pondra de color. */
 body.oscuro .logo span,
 body.oscuro .ver,
 body.oscuro .navbar ul a:hover,
@@ -632,7 +564,6 @@ body.oscuro button {
     color: #FFFFFF;
 }
 
-/* Esta regla va DESPUES de "body.oscuro button" a proposito: .tema tiene mas peso que "button", y asi el boton de tema mantiene su propio color naranja en vez del azul de los demas botones. */
 body.oscuro .tema {
     background-color: #FF9F43;
     color: #0B1220;
@@ -679,8 +610,9 @@ body.oscuro .mapa {
 
 
 /*para cualquier dispositivo */
-/* @media es una "regla condicional": lo que esta dentro solo se aplica cuando se cumple la condicion. max-width: 900px significa "cuando el ancho de la pantalla sea de 900px o menos". Asi la pagina cambia su diseño segun el dispositivo (responsive). */
+
 /* tablet */
+
 @media (max-width: 900px) {
     .hero {
         /* Una sola columna (1fr): la foto pasa debajo del texto en vez de quedar al lado. */
@@ -700,7 +632,7 @@ body.oscuro .mapa {
 
     .formulario,
     .info-contacto {
-        /* float: none quita el float, asi las dos cajas dejan de estar lado a lado y se apilan una debajo de la otra. */
+        /* float quita el float, asi las dos cajas dejan de estar lado a lado y se apilan una debajo de la otra. */
         float: none;
         /* Cada caja ocupa todo el ancho de la pantalla. */
         width: 100%;
@@ -709,16 +641,14 @@ body.oscuro .mapa {
 }
 
 /* celular */
-/* Estas reglas se aplican cuando la pantalla mide 600px o menos. Se suman a las de tablet, porque 600 tambien es menor que 900. */
+
 @media (max-width: 600px) {
     .header {
-        /* En celular el header pasa de fila a columna: navbar arriba y boton abajo. */
         flex-direction: column;
         padding: 12px 16px;
     }
 
     .navbar {
-        /* flex: none anula el flex: 1 de la regla normal, para que la navbar ya no crezca a ocupar el espacio libre. */
         flex: none;
         flex-direction: column;
         gap: 10px;
@@ -726,7 +656,7 @@ body.oscuro .mapa {
     }
 
     .navbar ul {
-        /* flex-wrap: wrap deja que los enlaces del menu pasen a una segunda linea si no caben todos en una. */
+        /* flex-wrap deja que los enlaces del menu pasen a una segunda linea si no caben todos en una. */
         flex-wrap: wrap;
         gap: 18px;
         margin: 0;
@@ -758,7 +688,6 @@ body.oscuro .mapa {
     }
 
     .tarjetas {
-        /* Una sola columna: cada tarjeta ocupa todo el ancho y quedan una debajo de otra. */
         grid-template-columns: 1fr;
         padding: 10px 0;
     }
@@ -773,7 +702,6 @@ body.oscuro .mapa {
     }
 
     .pie-contenido {
-        /* El footer pasa de 3 columnas a 1 sola, apiladas. */
         grid-template-columns: 1fr;
     }
 }
