@@ -7,57 +7,60 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <!--cabecera-->
+    <!-- header:(logo, menu y boton).-->
     <header class="header">
+        <!-- nav: para el menu de navegacion principal.-->
         <nav class="navbar">
             <a href="index.html" class="logo"><span>AJ</span></a>
+            <!-- ul: lista sin orden. Cada li es un elemento de la lista.-->
             <ul>
                 <li><a href="index.html">Sobre mí</a></li>
+                <!-- target="_blank": abre el enlace en una pestaña nueva. -->
                 <li><a href="proyectos.html" target="_blank">Proyectos</a></li>
                 <li><a href="contacto.html" target="_blank">Contacto</a></li>
             </ul>
         </nav>
+        <!-- div: caja para agrupar elementos.-->
         <div class="btn">
             <button class="tema" id="boton-tema">Cambiar tema</button>
         </div>
     </header>
 
-    
+    <!-- main: contenido principal de la pagina. -->
     <main>
-
-        <!--presentacion-->
-
+        <!--presentacion-->  
         <section class="hero">
+
             <div class="hero-texto">
+
                 <h1>Hola soy <span>Alejandro Josue Pérez Pérez</span></h1>
                 <p class="rol">Desarrollador De Software</p>
                 <p class="descripcion">Hago páginas web con HTML y CSS, me gusta que se vean ordenadas, que carguen rápido y 
                 que se pueda usar desde cualquier dispositivo.</p>
-
+                <!-- Contenedor de los dos botones. -->
                 <div class="botones">
                     <a href="proyectos.html" target="_blank" class="boton1">Ver Proyectos</a>
                     <a href="contacto.html" target="_blank" class="boton2">Contactar</a>
                 </div>
             </div>
-
+                <!-- mi foto -->
             <div class="foto">
                 <img src="img/yo.jpg" alt="yo">
             </div>
 
         </section>
-
         <!--Proyectos mios-->
-
+        <!-- Segunda seccion los 3 proyectos.-->
         <section class="seccion">
             <h2 class="titulos">Proyectos</h2>
+            <!-- Contenedor de las tarjetas. -->
             <div class="tarjetas">
-
+                <!-- Tarjeta 1 -->
                 <article class="tarjeta">
                     <a href="proyectos.html"><img src="p1/img/taiwind.png" alt="proyecto 1"></a>
 
-
                     <div class="tarjeta-texto">
+                        
                         <h3>tailwind</h3>
                         <p>Pagina de tailwind</p>
 
@@ -65,13 +68,14 @@
                             <span class="html">HTML</span>
                             <span class="css">CSS</span>
                         </div>
-                        <a href="proyectos.html" class="ver">Ver proyecto</a>
 
+                        <a href="proyectos.html" class="ver">Ver proyecto</a>
 
                     </div>
 
                 </article>
 
+                <!-- Tarjeta 2-->
                 <article class="tarjeta">
                     <a href="proyectos.html"><img src="p2/img/blogCarros.png" alt="proyecto 2"></a>
 
@@ -86,6 +90,7 @@
                     </div>
                 </article>
 
+                <!-- Tarjeta 3 -->
                 <article class="tarjeta">
                     <a href="proyectos.html"><img src="p3/img/hojaDeVida.png" alt="proyecto 3"></a>
 
@@ -105,20 +110,21 @@
 
         </section>
 
-
-
-
     </main>
 
-
     <!--pie de pagina-->
+
     <footer class="pie">
+
+        <!-- Contenedor de las 3 columnas-->
         <div class="pie-contenido">
+            <!-- Columna 1 -->
             <div>
                 <span class="logo">Alejandro Perez</span>
                 <p>Portafolio de desarrollo web.</p>
             </div>
 
+            <!-- Columna 2-->
             <div>
                 <h2>Navegación</h2>
                 <ul>
@@ -128,6 +134,7 @@
                 </ul>
             </div>
 
+            <!-- Columna 3-->
             <div>
                 <h2>Contacto</h2>
                 <ul>
@@ -136,12 +143,12 @@
                 </ul>
             </div>
         </div>
+
         <p class="final-pie">&copy; Alejandro. todos los derechos reservados.</p>
+
     </footer>
 
     <script src="app.js"></script>
     
-    
-
 </body>
 </html>
