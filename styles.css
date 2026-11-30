@@ -235,7 +235,7 @@ h1, h2, h3, p {
     margin: 0 auto;
 }
 
-/* En proyectos.html cada tarjeta tiene la clase "tarjetas", la misma del contenedor. Este selector con espacio elige las "tarjetas" que estan DENTRO de otra "tarjetas", o sea cada article, y les da el mismo estilo de tarjeta que .tarjeta (apiladas en columna, con borde y fondo blanco). */
+/* esto elige las "tarjetas" que estan DENTRO de otra "tarjetas".*/
 .tarjetas .tarjetas {
     display: flex;
     flex-direction: column;
