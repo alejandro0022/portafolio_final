@@ -2,7 +2,7 @@
 /* el cuerpo, todo*/
 
 body {
-    /* margin 0:  quita el espacio */
+    /* margin 0:  quita el espacio que la pagina pone de por si */
     margin: 0;
     background-color: #DCEBF7;
     color: #0F2A4A;
@@ -656,8 +656,7 @@ body.oscuro .mapa {
     }
 
     .navbar ul {
-        /* flex-wrap deja que los enlaces del menu pasen a una segunda linea si no caben todos en una. */
-        flex-wrap: wrap;
+        flex-wrap: wrap;  /* flex-wrap deja que los enlaces del menu pasen a una segunda linea si no caben todos en una. */
         gap: 18px;
         margin: 0;
     }
